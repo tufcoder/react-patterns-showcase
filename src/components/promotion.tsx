@@ -1,69 +1,49 @@
 import { useEffect, useState } from "react";
 import { ExpirationDateInput, DiscountInput, SaveButton } from "./colleagues";
-import { Toast } from "./toast";
-import type { ToastType } from "../types";
+// ⚠️ NÃO PRECISA MAIS DE: import { Toast } from "./toast";
+import { useToast } from "../context/useToast";
 
 export function PromotionConfig() {
   // Dados dos Colleagues
   const [discount, setDiscount] = useState(0)
   const [expirationDate, setExpirationDate] = useState('')
 
-  // 💥 RESPONSABILIDADE MÚLTIPLA 1: Lógica de Validação
+  // Acessa o serviço de Notificação (O Observer)
+  const toast = useToast()
+
+  // LÓGICA DO MEDIATOR: Coordenação e Validação (AGORA ÚNICA RESPONSABILIDADE)
   const [isFormValid, setIsFormValid] = useState(false)
 
-  // 💥 RESPONSABILIDADE MÚLTIPLA 2: Lógica de Notificação
-  const [showToast, setShowToast] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
-  const [toastType, setToastType] = useState<ToastType>('success')
-
-  // Lógica de Coordenação (Toda concentrada no Pai)
   useEffect(() => {
     const isValidDiscount = discount > 0 && discount < 100
     const isValidExpirationDate = new Date(expirationDate) > new Date()
 
-    // O Pai decide o estado 'disabled' do Botão
-    const isValid = isValidDiscount && isValidExpirationDate
-    setIsFormValid(isValid)
+    // O Mediator coordena a lógica
+    setIsFormValid(isValidDiscount && isValidExpirationDate)
   }, [discount, expirationDate])
-
-  useEffect(() => {
-    if (showToast) {
-      const timer = setTimeout(() => {
-        setShowToast(false)
-      }, 3000);
-      return () => clearTimeout(timer)
-    }
-  }, [showToast])
 
   function handleSave() {
     if (!isFormValid) {
-      setToastMessage('Erro: Verifique o desconto ou a data.')
-      setToastType('error')
-      setShowToast(true)
+      // O Mediator usa o Observer e é DEACOPLADO de como o Toast aparece
+      toast.notify('Erro: Verifique o desconto ou a data.', 'error')
       return
     }
 
     // Simulação de envio
-    console.log(`[ALTO ACOPLAMENTO] Enviando: ${discount} até ${expirationDate}`)
+    console.log(`[MEDIATOR] Enviando: ${discount}% até ${expirationDate}`)
 
-    // O Pai gerencia o feedback global LOCALMENTE
-    setToastMessage(`Promoção de ${discount}% salva com sucesso!`)
-    setToastType('success')
-    setShowToast(true)
-  }
-
-  function handleCloseToast() {
-    setShowToast(false)
+    // O Mediator use o Observer e é DEACOPLADO
+    toast.notify(`Promoção de ${discount}% salva com sucesso!`, 'success')
   }
 
   return (
     <div style={{
       margin: '20px',
-      border: '1px solid #ccc',
+      border: '1px solid #28a745',
       padding: '20px',
     }}>
-      <h2>Fase 1: Alto Acoplamento e Responsabilidades Múltiplas</h2>
-      <p>🚨 O componente pai (este) gerencia: Dados, Validação e Notificação.</p>
+      <h2>✅ Fase 2: Padrões Mediator e Observer</h2>
+      <p>Este componente agora atua como **Mediator**, coordenando os inputs e usando o serviço de **Observer**.</p>
       <div style={{
         display: 'flex',
         gap: '10px',
@@ -84,13 +64,7 @@ export function PromotionConfig() {
       >
         Salvar Promoção
       </SaveButton>
-      {/* 💥 ACOPLAMENTO 2: Toast renderizado localmente */}
-      <Toast
-        message={toastMessage}
-        isVisible={showToast}
-        onClose={handleCloseToast}
-        type={toastType}
-      />
+      {/* 🥳 O Toast NÃO ESTÁ MAIS AQUI! Ele é global. */}
     </div>
   )
 }

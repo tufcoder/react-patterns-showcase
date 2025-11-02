@@ -23,3 +23,9 @@ export interface ToastProps {
   onClose: () => void
   type: ToastType
 }
+
+// Tipagem para o Contexto do Toast (O Assunto)
+export interface ToastContextType {
+  // A função que o cliente (Mediator) irá chamar
+  notify: (message: string, type?: ToastType) => void
+}

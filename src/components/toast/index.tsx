@@ -1,6 +1,6 @@
-import type { ToastProps } from "../types"
+import type { ToastProps } from "../../types"
 
-export function Toast({ message, isVisible, onClose, type }: ToastProps) {
+export function Toast({ message, isVisible, type, onClose }: ToastProps) {
   const bgColor = type === 'error' ? '#dc3545' : '#28a745'
 
   if (!isVisible) return null

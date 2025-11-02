@@ -19,9 +19,9 @@ export type ToastType = 'success' | 'error'
 
 export interface ToastProps {
   message: string
+  type: ToastType
   isVisible: boolean
   onClose: () => void
-  type: ToastType
 }
 
 // Tipagem para o Contexto do Toast (O Assunto)

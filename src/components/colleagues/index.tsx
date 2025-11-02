@@ -1,5 +1,5 @@
-import { withTooltip } from "../hocs/withTooltip";
-import type { ButtonProps, InputProps } from "../types";
+import { withTooltip } from "../../hocs/withTooltip"
+import type { InputProps, ButtonProps } from "../../types"
 
 // Componente Básico (O ConcreteComponent)
 export function BaseDiscountInput({

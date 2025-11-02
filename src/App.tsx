@@ -1,5 +1,5 @@
+import { ToastProvider } from './context/Toast/Provider'
 import { PromotionConfig } from './components/promotion'
-import { ToastProvider } from './context/ToastProvider'
 
 export function App() {
   return (

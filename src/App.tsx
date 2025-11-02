@@ -10,7 +10,6 @@ export function App() {
         }}
       >
         <h1>React Patterns Showcase</h1>
-        <p>✅ **Fase 2:** Implementação dos padrões Mediator e Observer.</p>
         <PromotionConfig />
       </div>
     </ToastProvider>

@@ -1,6 +1,8 @@
+import { withTooltip } from "../hocs/withTooltip";
 import type { ButtonProps, InputProps } from "../types";
 
-export function DiscountInput({
+// Componente Básico (O ConcreteComponent)
+export function BaseDiscountInput({
   value,
   onChange,
   placeholder = 'Desconto (%)'
@@ -22,7 +24,11 @@ export function DiscountInput({
   )
 }
 
-export function ExpirationDateInput({
+// Componenente Decorado (Exposto para o Mediator)
+export const DiscountInput = withTooltip(BaseDiscountInput)
+
+// Componente Básico (O ConcreteComponent)
+export function BaseExpirationDateInput({
   value,
   onChange,
   placeholder = 'Data de Validade'
@@ -42,6 +48,9 @@ export function ExpirationDateInput({
     />
   )
 }
+
+// Componenente Decorado (Exposto para o Mediator)
+export const ExpirationDateInput = withTooltip(BaseExpirationDateInput)
 
 export function SaveButton({
   isDisabled,

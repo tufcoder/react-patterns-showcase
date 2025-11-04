@@ -1,6 +1,6 @@
 import { ToastContext } from ".";
-import { useToastProvider, type ToastProviderProps } from "./useToastProvider";
 import { Toast } from "../../components/toast";
+import { useToastProvider, type ToastProviderProps } from "../../hooks/useToastProvider";
 
 // 2. O Assunto: ToastProvider
 export function ToastProvider({ children }: ToastProviderProps) {

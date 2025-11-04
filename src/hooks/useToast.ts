@@ -1,6 +1,6 @@
-import { useContext } from "react";
-import { ToastContext } from ".";
-import type { ToastContextType } from "../../types";
+import { useContext } from "react"
+import { ToastContext } from "../context/Toast"
+import type { ToastContextType } from "../types"
 
 // Hook para consumo (O 'useToast' será o ponto de entrada do Mediator)
 export function useToast(): ToastContextType {

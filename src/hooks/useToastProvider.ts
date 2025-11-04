@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode
 } from "react"
-import type { ToastType } from "../../types"
+import type { ToastType } from "../types"
 
 export interface ToastProviderProps {
   children: ReactNode

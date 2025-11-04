@@ -1,4 +1,4 @@
-import { usePromotionConfig } from "./usePromotionConfig";
+import { usePromotionConfig } from "../../hooks/usePromotionConfig";
 import { ExpirationDateInput, DiscountInput, SaveButton } from "../colleagues";
 
 export function PromotionConfig() {

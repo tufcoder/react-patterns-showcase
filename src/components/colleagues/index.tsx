@@ -40,7 +40,6 @@ export function BaseExpirationDateInput({
       value={value}
       onChange={onChange}
       style={{
-        marginLeft: '10px',
         border: '1px solid #ccc',
         borderRadius: '4px',
         padding: '8px',

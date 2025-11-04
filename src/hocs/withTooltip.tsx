@@ -28,14 +28,13 @@ export function withTooltip<P extends object>(
             style={{
               position: 'absolute',
               bottom: '100%',
-              left: '50%',
+              left: '0',
               marginBottom: '5px',
               borderRadius: '4px',
               padding: '5px 8px',
               color: 'white',
               whiteSpace: 'nowrap',
               backgroundColor: '#333',
-              transform: 'translateX(-50%)',
               zIndex: 999,
             }}
           >

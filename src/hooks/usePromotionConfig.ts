@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
-import { getAdaptedPromoData } from "../../adapters/promoAdapter"
-import { useToast } from "../../context/Toast/useToast"
+import { getAdaptedPromoData } from "../adapters/promoAdapter"
+import { useToast } from "./useToast"
 
 export function usePromotionConfig() {
   // Carrega dados iniciais usando o Adapter
